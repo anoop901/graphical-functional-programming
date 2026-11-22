@@ -6,17 +6,19 @@ function App() {
   return (
     <>
       <div>Graphical Functional Programming</div>
-      {blocks.map((block) => (
-        <div>{block}</div>
-      ))}
-      <button
-        onClick={() => {
-          const newBlock = Math.floor(Math.random() * 10);
-          setBlocks([...blocks, newBlock]);
-        }}
-      >
-        Add block
-      </button>
+      <div className="block-list">
+        {blocks.map((block) => (
+          <div className="block">{block}</div>
+        ))}
+        <button
+          onClick={() => {
+            const newBlock = Math.floor(Math.random() * 10);
+            setBlocks([...blocks, newBlock]);
+          }}
+        >
+          Add block
+        </button>
+      </div>
     </>
   );
 }
