@@ -121,7 +121,15 @@ function executeBlock(block: Block): ExecutionResult {
             operand1Value.type !== "Number" ||
             operand2Value.type !== "Number"
           ) {
-            return { ok: false, error: { type: "Misc" } };
+            return {
+              ok: false,
+              error: {
+                type: "UnexpectedOperandTypes",
+                operator: block.operator,
+                operandType1: operand1Value.type,
+                operandType2: operand2Value.type,
+              },
+            };
           }
           return evaluateArithmeticOperation(
             operand1Value.num,

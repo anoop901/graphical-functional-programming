@@ -9,3 +9,5 @@ interface BooleanValue {
 }
 
 export type Value = NumberValue | BooleanValue;
+
+export type ValueType = Value["type"];
