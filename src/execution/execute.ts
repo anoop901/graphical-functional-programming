@@ -1,10 +1,13 @@
 import {
   OP_DIV,
+  OP_EQ,
   OP_MINUS,
   OP_MOD,
+  OP_NEQ,
   OP_PLUS,
   OP_TIMES,
   type Block,
+  type Operator,
 } from "../model/Block";
 import type { Program } from "../model/Program";
 import type { Value } from "../model/Value";
@@ -22,6 +25,73 @@ interface ErrorExecutionResult {
 }
 
 type ExecutionResult = OkExecutionResult | ErrorExecutionResult;
+
+function evaluateArithmeticOperation(
+  operand1: number,
+  operand2: number,
+  operator: Operator,
+): ExecutionResult {
+  switch (operator) {
+    case OP_PLUS:
+      return {
+        ok: true,
+        value: {
+          type: "Number",
+          num: operand1 + operand2,
+        },
+      };
+    case OP_MINUS:
+      return {
+        ok: true,
+        value: {
+          type: "Number",
+          num: operand1 - operand2,
+        },
+      };
+    case OP_TIMES:
+      return {
+        ok: true,
+        value: {
+          type: "Number",
+          num: operand1 * operand2,
+        },
+      };
+    case OP_DIV:
+      if (operand2 === 0) {
+        return { ok: false, error: { type: "DivideByZero" } };
+      }
+      return {
+        ok: true,
+        value: {
+          type: "Number",
+          num: operand1 / operand2,
+        },
+      };
+    case OP_MOD:
+      if (operand2 === 0) {
+        return { ok: false, error: { type: "DivideByZero" } };
+      }
+      return {
+        ok: true,
+        value: {
+          type: "Number",
+          num: modulo(operand1, operand2),
+        },
+      };
+    default:
+      throw new Error("not an arithmetic operation");
+  }
+}
+
+function evaluateEquality(operand1: Value, operand2: Value): boolean {
+  if (operand1.type === "Number" && operand2.type === "Number") {
+    return operand1.num === operand2.num;
+  } else if (operand1.type === "Boolean" && operand2.type === "Boolean") {
+    return operand1.bool === operand2.bool;
+  } else {
+    return false;
+  }
+}
 
 function executeBlock(block: Block): ExecutionResult {
   switch (block.type) {
@@ -41,54 +111,34 @@ function executeBlock(block: Block): ExecutionResult {
       }
       const operand1Value = operand1Result.value;
       const operand2Value = operand2Result.value;
-      if (operand1Value.type !== "Number" || operand2Value.type !== "Number") {
-        return { ok: false, error: { type: "Misc" } };
-      }
       switch (block.operator) {
         case OP_PLUS:
-          return {
-            ok: true,
-            value: {
-              type: "Number",
-              num: operand1Value.num + operand2Value.num,
-            },
-          };
         case OP_MINUS:
-          return {
-            ok: true,
-            value: {
-              type: "Number",
-              num: operand1Value.num - operand2Value.num,
-            },
-          };
         case OP_TIMES:
-          return {
-            ok: true,
-            value: {
-              type: "Number",
-              num: operand1Value.num * operand2Value.num,
-            },
-          };
         case OP_DIV:
-          if (operand2Value.num === 0) {
-            return { ok: false, error: { type: "DivideByZero" } };
-          }
-          return {
-            ok: true,
-            value: {
-              type: "Number",
-              num: operand1Value.num / operand2Value.num,
-            },
-          };
         case OP_MOD:
-          if (operand2Value.num === 0) {
-            return { ok: false, error: { type: "DivideByZero" } };
+          if (
+            operand1Value.type !== "Number" ||
+            operand2Value.type !== "Number"
+          ) {
+            return { ok: false, error: { type: "Misc" } };
+          }
+          return evaluateArithmeticOperation(
+            operand1Value.num,
+            operand2Value.num,
+            block.operator,
+          );
+        case OP_EQ:
+        case OP_NEQ:
+          let bool = evaluateEquality(operand1Value, operand2Value);
+          if (block.operator === OP_NEQ) {
+            bool = !bool;
           }
           return {
             ok: true,
             value: {
-              type: "Number",
-              num: modulo(operand1Value.num, operand2Value.num),
+              type: "Boolean",
+              bool,
             },
           };
       }

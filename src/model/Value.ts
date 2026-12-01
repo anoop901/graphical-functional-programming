@@ -5,7 +5,7 @@ interface NumberValue {
 
 interface BooleanValue {
   type: "Boolean";
-  bool: number;
+  bool: boolean;
 }
 
 export type Value = NumberValue | BooleanValue;

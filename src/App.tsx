@@ -9,6 +9,8 @@ import {
   type Block,
   OP_DIV,
   OP_MOD,
+  OP_EQ,
+  OP_NEQ,
 } from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
@@ -56,6 +58,69 @@ function App() {
           operand1: { type: "Number", value: -63 },
           operator: OP_MOD,
           operand2: { type: "Number", value: 10 },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_EQ,
+          operand2: { type: "Number", value: 10 },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_NEQ,
+          operand2: { type: "Number", value: 10 },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_EQ,
+          operand2: { type: "Number", value: 15 },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_NEQ,
+          operand2: { type: "Number", value: 15 },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: {
+            type: "Operator",
+            operand1: { type: "Number", value: 10 },
+            operator: OP_NEQ,
+            operand2: { type: "Number", value: 10 },
+          },
+          operator: OP_EQ,
+          operand2: {
+            type: "Operator",
+            operand1: { type: "Number", value: 10 },
+            operator: OP_EQ,
+            operand2: { type: "Number", value: 15 },
+          },
+        },
+      },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_PLUS,
+          operand2: {
+            type: "Operator",
+            operand1: { type: "Number", value: 10 },
+            operator: OP_NEQ,
+            operand2: { type: "Number", value: 15 },
+          },
         },
       },
     ],
