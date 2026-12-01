@@ -13,8 +13,8 @@
 .placeholder {
   background-color: oklch(12.9% 0.042 264.695);
 
-  width: 2em;
-  height: 2em;
-  border-radius: 1em;
-  border-style: dotted;
+  padding: 0.25em 0.5em;
+  border-radius: 0.5em;
+
+  border: 2px dotted oklch(70.4% 0.04 256.788);
 }

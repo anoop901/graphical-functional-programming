@@ -1,19 +1,28 @@
 import type { Block } from "./model/Block";
 import "./BlockView.css";
 
-export function BlockView({ block }: { block: Block }) {
+function BlockViewInternal({ block }: { block: Block }) {
   switch (block.type) {
     case "Number":
-      return <div className="block">{block.value}</div>;
+      return <div>{block.value}</div>;
     case "Operator":
       return (
-        <div className="block">
+        <>
           <BlockView block={block.operand1} />
           <div>{block.operator}</div>
           <BlockView block={block.operand2} />
-        </div>
+        </>
       );
-    case "Placeholder":
-      return <div className="block placeholder" />;
   }
+}
+
+export function BlockView({ block }: { block: Block }) {
+  if (block.type === "Placeholder") {
+    return <div className="placeholder">&nbsp;&nbsp;&nbsp;</div>;
+  }
+  return (
+    <div className="block">
+      <BlockViewInternal block={block} />
+    </div>
+  );
 }
