@@ -1,6 +1,7 @@
 import {
   OP_DIV,
   OP_MINUS,
+  OP_MOD,
   OP_PLUS,
   OP_TIMES,
   type Block,
@@ -8,6 +9,7 @@ import {
 import type { Program } from "../model/Program";
 import type { Value } from "../model/Value";
 import type { ExecutionError } from "./error";
+import { modulo } from "./modulo";
 
 interface OkExecutionResult {
   ok: true;
@@ -76,6 +78,17 @@ function executeBlock(block: Block): ExecutionResult {
             value: {
               type: "Number",
               num: operand1Value.num / operand2Value.num,
+            },
+          };
+        case OP_MOD:
+          if (operand2Value.num === 0) {
+            return { ok: false, error: { type: "DivideByZero" } };
+          }
+          return {
+            ok: true,
+            value: {
+              type: "Number",
+              num: modulo(operand1Value.num, operand2Value.num),
             },
           };
       }

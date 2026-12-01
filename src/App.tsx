@@ -2,7 +2,14 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import type { Program } from "./model/Program";
 import { BlockView } from "./BlockView";
-import { OP_PLUS, OP_TIMES, OP_MINUS, type Block, OP_DIV } from "./model/Block";
+import {
+  OP_PLUS,
+  OP_TIMES,
+  OP_MINUS,
+  type Block,
+  OP_DIV,
+  OP_MOD,
+} from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
 import { ErrorView } from "./ErrorView";
@@ -43,6 +50,14 @@ function App() {
         },
       },
       { block: { type: "Number", value: 5 } },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: -63 },
+          operator: OP_MOD,
+          operand2: { type: "Number", value: 10 },
+        },
+      },
     ],
   });
 
