@@ -1,14 +1,31 @@
 import { useState } from "react";
 import "./App.css";
 import type { Program } from "./model/Program";
-import type { Block } from "./model/Block";
 import { BlockView } from "./BlockView";
+import { OP_PLUS, OP_TIMES, OP_MINUS, type Block } from "./model/Block";
 
 function App() {
   const [program, setProgram] = useState<Program>({
     blocks: [
       { type: "Number", value: 3 },
+      {
+        type: "Operator",
+        operand1: { type: "Number", value: 6 },
+        operator: OP_PLUS,
+        operand2: { type: "Number", value: 7 },
+      },
       { type: "Number", value: 4 },
+      {
+        type: "Operator",
+        operand1: {
+          type: "Operator",
+          operand1: { type: "Number", value: 10 },
+          operator: OP_MINUS,
+          operand2: { type: "Number", value: 1 },
+        },
+        operator: OP_TIMES,
+        operand2: { type: "Number", value: 2 },
+      },
       { type: "Number", value: 5 },
     ],
   });
