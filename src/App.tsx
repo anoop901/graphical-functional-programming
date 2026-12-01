@@ -8,27 +8,32 @@ import { ValueView } from "./ValueView";
 
 function App() {
   const [program, setProgram] = useState<Program>({
-    blocks: [
-      { type: "Number", value: 3 },
+    rows: [
+      { block: { type: "Number", value: 3 } },
       {
-        type: "Operator",
-        operand1: { type: "Number", value: 6 },
-        operator: OP_PLUS,
-        operand2: { type: "Number", value: 7 },
-      },
-      { type: "Number", value: 4 },
-      {
-        type: "Operator",
-        operand1: {
+        block: {
           type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_MINUS,
-          operand2: { type: "Number", value: 1 },
+          operand1: { type: "Number", value: 6 },
+          operator: OP_PLUS,
+          operand2: { type: "Number", value: 7 },
         },
-        operator: OP_TIMES,
-        operand2: { type: "Number", value: 2 },
       },
-      { type: "Number", value: 5 },
+      { name: "foo", block: { type: "Number", value: 4 } },
+      {
+        name: "bar",
+        block: {
+          type: "Operator",
+          operand1: {
+            type: "Operator",
+            operand1: { type: "Number", value: 10 },
+            operator: OP_MINUS,
+            operand2: { type: "Number", value: 1 },
+          },
+          operator: OP_TIMES,
+          operand2: { type: "Number", value: 2 },
+        },
+      },
+      { block: { type: "Number", value: 5 } },
     ],
   });
 
@@ -38,9 +43,10 @@ function App() {
     <>
       <div>Graphical Functional Programming</div>
       <div className="block-list">
-        {program.blocks.map((block, i) => (
+        {program.rows.map((row, i) => (
           <div key={i} className="program-row">
-            <BlockView block={block} />
+            {row.name && <div className="name">{row.name}</div>}
+            <BlockView block={row.block} />
             <ValueView value={executionResult[i]} />
           </div>
         ))}
@@ -50,7 +56,10 @@ function App() {
               type: "Number",
               value: Math.floor(Math.random() * 10),
             };
-            setProgram((p) => ({ ...p, blocks: [...p.blocks, newBlock] }));
+            setProgram((p) => ({
+              ...p,
+              rows: [...p.rows, { block: newBlock }],
+            }));
           }}
         >
           Add block

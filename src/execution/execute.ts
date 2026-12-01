@@ -38,5 +38,5 @@ function executeBlock(block: Block): Value {
 }
 
 export function executeProgram(program: Program): Value[] {
-  return program.blocks.map(executeBlock);
+  return program.rows.map((row) => executeBlock(row.block));
 }

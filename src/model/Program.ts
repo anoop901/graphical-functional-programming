@@ -1,5 +1,10 @@
 import type { Block } from "./Block";
 
+interface ProgramRow {
+  name?: string;
+  block: Block;
+}
+
 export interface Program {
-  blocks: Block[];
+  rows: ProgramRow[];
 }

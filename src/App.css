@@ -10,3 +10,14 @@
   align-items: center;
   gap: 2em;
 }
+
+.name {
+  padding: 0.25em 0.5em;
+  border-radius: 0.25em;
+
+  font-size: 0.75em;
+  font-weight: bold;
+
+  background-color: oklch(70.4% 0.04 256.788);
+  color: oklch(20.8% 0.042 265.755);
+}
