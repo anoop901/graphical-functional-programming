@@ -1,0 +1,24 @@
+.error {
+  color: oklch(39.6% 0.141 25.723);
+  display: flex;
+}
+
+.error-header {
+  background-color: oklch(70.4% 0.191 22.216);
+  font-weight: bold;
+  padding: 0 0.5em;
+
+  border-radius: 1em 0 0 1em;
+}
+
+.error-message {
+  background-color: oklch(80.8% 0.114 19.571);
+
+  padding: 0 0.5em;
+  border-radius: 0 1em 1em 0;
+}
+
+.error-header,
+.error-message {
+  border: 1px solid oklch(39.6% 0.141 25.723);
+}

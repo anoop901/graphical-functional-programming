@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import type { Program } from "./model/Program";
 import { BlockView } from "./BlockView";
-import { OP_PLUS, OP_TIMES, OP_MINUS, type Block } from "./model/Block";
+import { OP_PLUS, OP_TIMES, OP_MINUS, type Block, OP_DIV } from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
+import { ErrorView } from "./ErrorView";
 
 function App() {
   const [program, setProgram] = useState<Program>({
@@ -33,23 +34,38 @@ function App() {
           operand2: { type: "Number", value: 2 },
         },
       },
+      {
+        block: {
+          type: "Operator",
+          operand1: { type: "Number", value: 6 },
+          operator: OP_DIV,
+          operand2: { type: "Number", value: 0 },
+        },
+      },
       { block: { type: "Number", value: 5 } },
     ],
   });
 
-  const executionResult = useMemo(() => executeProgram(program), [program]);
+  const executionResults = useMemo(() => executeProgram(program), [program]);
 
   return (
     <>
       <div>Graphical Functional Programming</div>
       <div className="block-list">
-        {program.rows.map((row, i) => (
-          <div key={i} className="program-row">
-            {row.name && <div className="name">{row.name}</div>}
-            <BlockView block={row.block} />
-            <ValueView value={executionResult[i]} />
-          </div>
-        ))}
+        {program.rows.map((row, i) => {
+          const result = executionResults[i];
+          return (
+            <div key={i} className="program-row">
+              {row.name && <div className="name">{row.name}</div>}
+              <BlockView block={row.block} />
+              {result.ok ? (
+                <ValueView value={result.value} />
+              ) : (
+                <ErrorView error={result.error} />
+              )}
+            </div>
+          );
+        })}
         <button
           onClick={() => {
             const newBlock: Block = {

@@ -1,0 +1,20 @@
+import type { ExecutionError } from "./execution/error";
+import "./ErrorView.css";
+
+function errorText(error: ExecutionError): string {
+  switch (error.type) {
+    case "DivideByZero":
+      return "Attempted division by zero";
+    case "Misc":
+      return "Something went wrong";
+  }
+}
+
+export function ErrorView({ error }: { error: ExecutionError }) {
+  return (
+    <div className="error">
+      <span className="error-header">ERROR</span>
+      <span className="error-message">{errorText(error)}</span>
+    </div>
+  );
+}
