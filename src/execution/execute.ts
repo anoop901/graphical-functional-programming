@@ -150,6 +150,8 @@ function executeBlock(block: Block): ExecutionResult {
             },
           };
       }
+    case "Placeholder":
+      return { ok: false, error: { type: "Incomplete" } };
   }
 }
 

@@ -2,16 +2,7 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import type { Program } from "./model/Program";
 import { BlockView } from "./BlockView";
-import {
-  OP_PLUS,
-  OP_TIMES,
-  OP_MINUS,
-  type Block,
-  OP_DIV,
-  OP_MOD,
-  OP_EQ,
-  OP_NEQ,
-} from "./model/Block";
+import { OP_DIV, OP_PLUS, OP_TIMES, type Block } from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
 import { ErrorView } from "./ErrorView";
@@ -19,28 +10,12 @@ import { ErrorView } from "./ErrorView";
 function App() {
   const [program, setProgram] = useState<Program>({
     rows: [
-      { block: { type: "Number", value: 3 } },
       {
         block: {
           type: "Operator",
           operand1: { type: "Number", value: 6 },
           operator: OP_PLUS,
           operand2: { type: "Number", value: 7 },
-        },
-      },
-      { name: "foo", block: { type: "Number", value: 4 } },
-      {
-        name: "bar",
-        block: {
-          type: "Operator",
-          operand1: {
-            type: "Operator",
-            operand1: { type: "Number", value: 10 },
-            operator: OP_MINUS,
-            operand2: { type: "Number", value: 1 },
-          },
-          operator: OP_TIMES,
-          operand2: { type: "Number", value: 2 },
         },
       },
       {
@@ -51,76 +26,12 @@ function App() {
           operand2: { type: "Number", value: 0 },
         },
       },
-      { block: { type: "Number", value: 5 } },
       {
         block: {
           type: "Operator",
-          operand1: { type: "Number", value: -63 },
-          operator: OP_MOD,
-          operand2: { type: "Number", value: 10 },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_EQ,
-          operand2: { type: "Number", value: 10 },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_NEQ,
-          operand2: { type: "Number", value: 10 },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_EQ,
-          operand2: { type: "Number", value: 15 },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_NEQ,
-          operand2: { type: "Number", value: 15 },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: {
-            type: "Operator",
-            operand1: { type: "Number", value: 10 },
-            operator: OP_NEQ,
-            operand2: { type: "Number", value: 10 },
-          },
-          operator: OP_EQ,
-          operand2: {
-            type: "Operator",
-            operand1: { type: "Number", value: 10 },
-            operator: OP_EQ,
-            operand2: { type: "Number", value: 15 },
-          },
-        },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 10 },
-          operator: OP_PLUS,
-          operand2: {
-            type: "Operator",
-            operand1: { type: "Number", value: 10 },
-            operator: OP_NEQ,
-            operand2: { type: "Number", value: 15 },
-          },
+          operand1: { type: "Number", value: 6 },
+          operator: OP_TIMES,
+          operand2: { type: "Placeholder" },
         },
       },
     ],
@@ -151,13 +62,9 @@ function App() {
         <div>
           <button
             onClick={() => {
-              const newBlock: Block = {
-                type: "Number",
-                value: Math.floor(Math.random() * 10),
-              };
               setProgram((p) => ({
                 ...p,
-                rows: [...p.rows, { block: newBlock }],
+                rows: [...p.rows, { block: { type: "Placeholder" } }],
               }));
             }}
           >

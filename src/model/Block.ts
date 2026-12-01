@@ -27,4 +27,8 @@ interface OperatorBlock {
   operand2: Block;
 }
 
-export type Block = NumberBlock | OperatorBlock;
+interface PlaceholderBlock {
+  type: "Placeholder";
+}
+
+export type Block = NumberBlock | OperatorBlock | PlaceholderBlock;

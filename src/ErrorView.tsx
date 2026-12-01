@@ -9,10 +9,15 @@ function errorText(error: ExecutionError): string {
       return `Can't use operator ${error.operator} with a ${error.operandType1} and a ${error.operandType2}`;
     case "Misc":
       return "Something went wrong";
+    case "Incomplete":
+      return "";
   }
 }
 
 export function ErrorView({ error }: { error: ExecutionError }) {
+  if (error.type === "Incomplete") {
+    return;
+  }
   return (
     <div className="error">
       <span className="error-header">ERROR</span>

@@ -16,7 +16,12 @@ interface MiscExecutionError {
   type: "Misc";
 }
 
+interface IncompleteExecutionError {
+  type: "Incomplete";
+}
+
 export type ExecutionError =
   | DivideByZeroExecutionError
   | UnexpectedOperandTypesError
-  | MiscExecutionError;
+  | MiscExecutionError
+  | IncompleteExecutionError;

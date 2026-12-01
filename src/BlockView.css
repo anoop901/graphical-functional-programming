@@ -9,3 +9,12 @@
   border: 2px solid oklch(70.4% 0.04 256.788);
   background: oklch(37.2% 0.044 257.287);
 }
+
+.placeholder {
+  background-color: oklch(12.9% 0.042 264.695);
+
+  width: 2em;
+  height: 2em;
+  border-radius: 1em;
+  border-style: dotted;
+}

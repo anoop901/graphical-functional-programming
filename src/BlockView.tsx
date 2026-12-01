@@ -13,5 +13,7 @@ export function BlockView({ block }: { block: Block }) {
           <BlockView block={block.operand2} />
         </div>
       );
+    case "Placeholder":
+      return <div className="block placeholder" />;
   }
 }
