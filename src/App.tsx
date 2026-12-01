@@ -56,8 +56,10 @@ function App() {
           const result = executionResults[i];
           return (
             <div key={i} className="program-row">
-              {row.name && <div className="name">{row.name}</div>}
-              <BlockView block={row.block} />
+              <div className="named-block">
+                {row.name && <div className="name">{row.name}</div>}
+                <BlockView block={row.block} />
+              </div>
               {result.ok ? (
                 <ValueView value={result.value} />
               ) : (
@@ -66,20 +68,22 @@ function App() {
             </div>
           );
         })}
-        <button
-          onClick={() => {
-            const newBlock: Block = {
-              type: "Number",
-              value: Math.floor(Math.random() * 10),
-            };
-            setProgram((p) => ({
-              ...p,
-              rows: [...p.rows, { block: newBlock }],
-            }));
-          }}
-        >
-          Add block
-        </button>
+        <div>
+          <button
+            onClick={() => {
+              const newBlock: Block = {
+                type: "Number",
+                value: Math.floor(Math.random() * 10),
+              };
+              setProgram((p) => ({
+                ...p,
+                rows: [...p.rows, { block: newBlock }],
+              }));
+            }}
+          >
+            Add block
+          </button>
+        </div>
       </div>
     </>
   );
