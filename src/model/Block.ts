@@ -14,7 +14,7 @@ type Operator =
   | typeof OP_TIMES
   | typeof OP_DIV;
 
-export interface OperatorBlock {
+interface OperatorBlock {
   type: "Operator";
   operand1: Block;
   operator: Operator;

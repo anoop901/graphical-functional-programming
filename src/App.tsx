@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import "./App.css";
 import type { Program } from "./model/Program";
 import { BlockView } from "./BlockView";
 import { OP_PLUS, OP_TIMES, OP_MINUS, type Block } from "./model/Block";
+import { executeProgram } from "./execution/execute";
+import { ValueView } from "./ValueView";
 
 function App() {
   const [program, setProgram] = useState<Program>({
@@ -29,12 +31,18 @@ function App() {
       { type: "Number", value: 5 },
     ],
   });
+
+  const executionResult = useMemo(() => executeProgram(program), [program]);
+
   return (
     <>
       <div>Graphical Functional Programming</div>
       <div className="block-list">
         {program.blocks.map((block, i) => (
-          <BlockView key={i} block={block} />
+          <div key={i} className="program-row">
+            <BlockView block={block} />
+            <ValueView value={executionResult[i]} />
+          </div>
         ))}
         <button
           onClick={() => {
