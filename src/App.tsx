@@ -15,7 +15,12 @@ function App() {
           type: "Operator",
           operand1: { type: "Number", value: 6 },
           operator: OP_PLUS,
-          operand2: { type: "Number", value: 7 },
+          operand2: {
+            type: "Operator",
+            operand1: { type: "Number", value: 7 },
+            operator: OP_PLUS,
+            operand2: { type: "Number", value: 8 },
+          },
         },
       },
       {
@@ -49,7 +54,7 @@ function App() {
             <div key={i} className="program-row">
               <div className="named-block">
                 {row.name && <div className="name">{row.name}</div>}
-                <BlockView block={row.block} />
+                <BlockView block={row.block} path={[String(i)]} />
               </div>
               {result.ok ? (
                 <ValueView value={result.value} />
