@@ -15,10 +15,12 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2,
-h3 {
+h1 {
   color: oklch(55.4% 0.046 257.417);
+  font-size: small;
+  text-transform: uppercase;
+  letter-spacing: 5%;
+  font-weight: normal;
 }
 
 canvas {

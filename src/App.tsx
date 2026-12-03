@@ -6,6 +6,7 @@ import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
 import { ErrorView } from "./ErrorView";
 import type { Program } from "./model/Program";
+import { BlockMenu } from "./BlockMenu";
 
 function App() {
   const [program, setProgram] = useState<Program>({
@@ -46,7 +47,9 @@ function App() {
 
   return (
     <>
-      <div>Graphical Functional Programming</div>
+      <h1>Block Menu</h1>
+      <BlockMenu />
+      <h1>Program</h1>
       <div className="block-list">
         {program.rows.map((row, i) => {
           const result = executionResults[i];
