@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import "./App.css";
-import type { Program } from "./model/Program";
 import { BlockView } from "./BlockView";
-import { OP_DIV, OP_PLUS, OP_TIMES, type Block } from "./model/Block";
+import { OP_DIV, OP_PLUS, OP_TIMES } from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
 import { ErrorView } from "./ErrorView";
+import type { Program } from "./model/Program";
 
 function App() {
   const [program, setProgram] = useState<Program>({
@@ -54,7 +54,10 @@ function App() {
             <div key={i} className="program-row">
               <div className="named-block">
                 {row.name && <div className="name">{row.name}</div>}
-                <BlockView block={row.block} path={[String(i)]} />
+                <BlockView
+                  block={row.block}
+                  path={[{ type: "Program", rowIndex: i }]}
+                />
               </div>
               {result.ok ? (
                 <ValueView value={result.value} />

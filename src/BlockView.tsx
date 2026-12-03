@@ -1,22 +1,29 @@
 import type { Block } from "./model/Block";
 import "./BlockView.css";
+import type { BlockPath } from "./model/BlockPath";
 
-function BlockViewInternal({ block, path }: { block: Block; path: string[] }) {
+function BlockViewInternal({ block, path }: { block: Block; path: BlockPath }) {
   switch (block.type) {
     case "Number":
       return <div>{block.value}</div>;
     case "Operator":
       return (
         <>
-          <BlockView block={block.operand1} path={[...path, "operand1"]} />
+          <BlockView
+            block={block.operand1}
+            path={[...path, { type: "Operator", step: "operand1" }]}
+          />
           <div>{block.operator}</div>
-          <BlockView block={block.operand2} path={[...path, "operand2"]} />
+          <BlockView
+            block={block.operand2}
+            path={[...path, { type: "Operator", step: "operand2" }]}
+          />
         </>
       );
   }
 }
 
-export function BlockView({ block, path }: { block: Block; path: string[] }) {
+export function BlockView({ block, path }: { block: Block; path: BlockPath }) {
   if (block.type === "Placeholder") {
     return (
       <div
@@ -25,9 +32,12 @@ export function BlockView({ block, path }: { block: Block; path: string[] }) {
           e.preventDefault();
         }}
         onDrop={(e) => {
-          console.log(
-            `source:${e.dataTransfer.getData("application/json")} destination:${JSON.stringify(path)}`,
-          );
+          const sourcePath = JSON.parse(
+            e.dataTransfer.getData("application/json"),
+          ) as BlockPath;
+          const destinationPath = path;
+          console.log("source", sourcePath);
+          console.log("destination", destinationPath);
         }}
       >
         &nbsp;&nbsp;&nbsp;
