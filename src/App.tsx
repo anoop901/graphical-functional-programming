@@ -57,6 +57,7 @@ function App() {
                 <BlockView
                   block={row.block}
                   program={program}
+                  setProgram={setProgram}
                   path={[{ type: "Program", rowIndex: i }]}
                 />
               </div>

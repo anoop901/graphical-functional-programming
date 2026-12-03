@@ -42,8 +42,7 @@ export function getBlockAtPathInBlock(
   if (!blockPath.length) {
     return block;
   }
-  const step = blockPath[0];
-  const subPath = blockPath.slice(1);
+  const [step, ...subPath] = blockPath;
   switch (block.type) {
     case "Operator":
       if (step.type !== "Operator") {
@@ -61,6 +60,50 @@ export function getBlockAtPathInBlock(
     case "Placeholder":
       throw new Error(
         "getBlockAtPathInBlock: cannot traverse path deeper than leaf node",
+      );
+  }
+}
+
+export function replaceBlockAtPathInBlock(
+  block: Block,
+  blockPath: BlockPath,
+  newBlock: Block,
+): Block {
+  if (!blockPath.length) {
+    return newBlock;
+  }
+  const [step, ...subPath] = blockPath;
+  switch (block.type) {
+    case "Operator":
+      if (step.type !== "Operator") {
+        throw new Error(
+          "replaceBlockAtPathInBlock: next step must be of type Operator",
+        );
+      }
+      switch (step.step) {
+        case "operand1":
+          return {
+            ...block,
+            operand1: replaceBlockAtPathInBlock(
+              block.operand1,
+              subPath,
+              newBlock,
+            ),
+          };
+        case "operand2":
+          return {
+            ...block,
+            operand2: replaceBlockAtPathInBlock(
+              block.operand2,
+              subPath,
+              newBlock,
+            ),
+          };
+      }
+    case "Number":
+    case "Placeholder":
+      throw new Error(
+        "replaceBlockAtPathInBlock: cannot traverse path deeper than leaf node",
       );
   }
 }

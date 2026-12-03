@@ -1,16 +1,22 @@
 import type { Block } from "./model/Block";
 import "./BlockView.css";
 import type { BlockPath } from "./model/BlockPath";
-import { getBlockAtPathInProgram, type Program } from "./model/Program";
+import {
+  getBlockAtPathInProgram,
+  replaceBlockAtPathInProgram,
+  type Program,
+} from "./model/Program";
 
 function BlockViewInternal({
   block,
   path,
   program,
+  setProgram,
 }: {
   block: Block;
   path: BlockPath;
   program: Program;
+  setProgram: React.Dispatch<React.SetStateAction<Program>>;
 }) {
   switch (block.type) {
     case "Number":
@@ -22,12 +28,14 @@ function BlockViewInternal({
             block={block.operand1}
             program={program}
             path={[...path, { type: "Operator", step: "operand1" }]}
+            setProgram={setProgram}
           />
           <div>{block.operator}</div>
           <BlockView
             block={block.operand2}
             program={program}
             path={[...path, { type: "Operator", step: "operand2" }]}
+            setProgram={setProgram}
           />
         </>
       );
@@ -38,10 +46,12 @@ export function BlockView({
   block,
   path,
   program,
+  setProgram,
 }: {
   block: Block;
   path: BlockPath;
   program: Program;
+  setProgram: React.Dispatch<React.SetStateAction<Program>>;
 }) {
   if (block.type === "Placeholder") {
     return (
@@ -55,9 +65,14 @@ export function BlockView({
             e.dataTransfer.getData("application/json"),
           ) as BlockPath;
           const destinationPath = path;
-          console.log("source", sourcePath);
-          console.log(getBlockAtPathInProgram(program, sourcePath));
-          console.log("destination", destinationPath);
+          const droppedBlock = getBlockAtPathInProgram(program, sourcePath);
+          setProgram((p: Program) => {
+            p = replaceBlockAtPathInProgram(p, destinationPath, droppedBlock);
+            p = replaceBlockAtPathInProgram(p, sourcePath, {
+              type: "Placeholder",
+            });
+            return p;
+          });
         }}
       >
         &nbsp;&nbsp;&nbsp;
@@ -73,7 +88,12 @@ export function BlockView({
         e.stopPropagation();
       }}
     >
-      <BlockViewInternal block={block} path={path} program={program} />
+      <BlockViewInternal
+        block={block}
+        path={path}
+        program={program}
+        setProgram={setProgram}
+      />
     </div>
   );
 }
