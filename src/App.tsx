@@ -56,6 +56,7 @@ function App() {
                 {row.name && <div className="name">{row.name}</div>}
                 <BlockView
                   block={row.block}
+                  program={program}
                   path={[{ type: "Program", rowIndex: i }]}
                 />
               </div>

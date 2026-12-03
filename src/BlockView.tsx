@@ -1,8 +1,17 @@
 import type { Block } from "./model/Block";
 import "./BlockView.css";
 import type { BlockPath } from "./model/BlockPath";
+import { getBlockAtPathInProgram, type Program } from "./model/Program";
 
-function BlockViewInternal({ block, path }: { block: Block; path: BlockPath }) {
+function BlockViewInternal({
+  block,
+  path,
+  program,
+}: {
+  block: Block;
+  path: BlockPath;
+  program: Program;
+}) {
   switch (block.type) {
     case "Number":
       return <div>{block.value}</div>;
@@ -11,11 +20,13 @@ function BlockViewInternal({ block, path }: { block: Block; path: BlockPath }) {
         <>
           <BlockView
             block={block.operand1}
+            program={program}
             path={[...path, { type: "Operator", step: "operand1" }]}
           />
           <div>{block.operator}</div>
           <BlockView
             block={block.operand2}
+            program={program}
             path={[...path, { type: "Operator", step: "operand2" }]}
           />
         </>
@@ -23,7 +34,15 @@ function BlockViewInternal({ block, path }: { block: Block; path: BlockPath }) {
   }
 }
 
-export function BlockView({ block, path }: { block: Block; path: BlockPath }) {
+export function BlockView({
+  block,
+  path,
+  program,
+}: {
+  block: Block;
+  path: BlockPath;
+  program: Program;
+}) {
   if (block.type === "Placeholder") {
     return (
       <div
@@ -37,6 +56,7 @@ export function BlockView({ block, path }: { block: Block; path: BlockPath }) {
           ) as BlockPath;
           const destinationPath = path;
           console.log("source", sourcePath);
+          console.log(getBlockAtPathInProgram(program, sourcePath));
           console.log("destination", destinationPath);
         }}
       >
@@ -53,7 +73,7 @@ export function BlockView({ block, path }: { block: Block; path: BlockPath }) {
         e.stopPropagation();
       }}
     >
-      <BlockViewInternal block={block} path={path} />
+      <BlockViewInternal block={block} path={path} program={program} />
     </div>
   );
 }

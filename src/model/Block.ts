@@ -1,3 +1,5 @@
+import type { BlockPath } from "./BlockPath";
+
 export interface NumberBlock {
   type: "Number";
   value: number;
@@ -32,3 +34,33 @@ interface PlaceholderBlock {
 }
 
 export type Block = NumberBlock | OperatorBlock | PlaceholderBlock;
+
+export function getBlockAtPathInBlock(
+  block: Block,
+  blockPath: BlockPath,
+): Block {
+  if (!blockPath.length) {
+    return block;
+  }
+  const step = blockPath[0];
+  const subPath = blockPath.slice(1);
+  switch (block.type) {
+    case "Operator":
+      if (step.type !== "Operator") {
+        throw new Error(
+          "getBlockAtPathInBlock: next step must be of type Operator",
+        );
+      }
+      switch (step.step) {
+        case "operand1":
+          return getBlockAtPathInBlock(block.operand1, subPath);
+        case "operand2":
+          return getBlockAtPathInBlock(block.operand2, subPath);
+      }
+    case "Number":
+    case "Placeholder":
+      throw new Error(
+        "getBlockAtPathInBlock: cannot traverse path deeper than leaf node",
+      );
+  }
+}
