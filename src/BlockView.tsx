@@ -1,22 +1,19 @@
 import type { Block } from "./model/Block";
 import "./BlockView.css";
 import type { BlockPath } from "./model/BlockPath";
-import {
-  getBlockAtPathInProgram,
-  replaceBlockAtPathInProgram,
-  type Program,
-} from "./model/Program";
+import { type Program } from "./model/Program";
+import type { Action } from "./model/AppState";
 
 function BlockViewInternal({
   block,
   path,
   program,
-  setProgram,
+  dispatch,
 }: {
   block: Block;
   path: BlockPath;
   program: Program;
-  setProgram: React.Dispatch<React.SetStateAction<Program>>;
+  dispatch: React.ActionDispatch<[action: Action]>;
 }) {
   switch (block.type) {
     case "Number":
@@ -26,16 +23,16 @@ function BlockViewInternal({
         <>
           <BlockView
             block={block.operand1}
-            program={program}
             path={[...path, { type: "Operator", step: "operand1" }]}
-            setProgram={setProgram}
+            program={program}
+            dispatch={dispatch}
           />
           <div>{block.operator}</div>
           <BlockView
             block={block.operand2}
-            program={program}
             path={[...path, { type: "Operator", step: "operand2" }]}
-            setProgram={setProgram}
+            program={program}
+            dispatch={dispatch}
           />
         </>
       );
@@ -46,12 +43,12 @@ export function BlockView({
   block,
   path,
   program,
-  setProgram,
+  dispatch,
 }: {
   block: Block;
   path: BlockPath;
   program: Program;
-  setProgram: React.Dispatch<React.SetStateAction<Program>>;
+  dispatch: React.ActionDispatch<[action: Action]>;
 }) {
   if (block.type === "Placeholder") {
     return (
@@ -65,14 +62,7 @@ export function BlockView({
             e.dataTransfer.getData("application/json"),
           ) as BlockPath;
           const destinationPath = path;
-          const droppedBlock = getBlockAtPathInProgram(program, sourcePath);
-          setProgram((p: Program) => {
-            p = replaceBlockAtPathInProgram(p, destinationPath, droppedBlock);
-            p = replaceBlockAtPathInProgram(p, sourcePath, {
-              type: "Placeholder",
-            });
-            return p;
-          });
+          dispatch({ type: "MoveBlock", sourcePath, destinationPath });
         }}
       >
         &nbsp;&nbsp;&nbsp;
@@ -92,7 +82,7 @@ export function BlockView({
         block={block}
         path={path}
         program={program}
-        setProgram={setProgram}
+        dispatch={dispatch}
       />
     </div>
   );

@@ -1,47 +1,50 @@
-import { useMemo, useState } from "react";
+import { useMemo, useReducer } from "react";
 import "./App.css";
 import { BlockView } from "./BlockView";
 import { OP_DIV, OP_PLUS, OP_TIMES } from "./model/Block";
 import { executeProgram } from "./execution/execute";
 import { ValueView } from "./ValueView";
 import { ErrorView } from "./ErrorView";
-import type { Program } from "./model/Program";
 import { BlockMenu } from "./BlockMenu";
+import { reducer } from "./model/AppState";
 
 function App() {
-  const [program, setProgram] = useState<Program>({
-    rows: [
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 6 },
-          operator: OP_PLUS,
-          operand2: {
+  const [state, dispatch] = useReducer(reducer, {
+    program: {
+      rows: [
+        {
+          block: {
             type: "Operator",
-            operand1: { type: "Number", value: 7 },
+            operand1: { type: "Number", value: 6 },
             operator: OP_PLUS,
-            operand2: { type: "Number", value: 8 },
+            operand2: {
+              type: "Operator",
+              operand1: { type: "Number", value: 7 },
+              operator: OP_PLUS,
+              operand2: { type: "Number", value: 8 },
+            },
           },
         },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 6 },
-          operator: OP_DIV,
-          operand2: { type: "Number", value: 0 },
+        {
+          block: {
+            type: "Operator",
+            operand1: { type: "Number", value: 6 },
+            operator: OP_DIV,
+            operand2: { type: "Number", value: 0 },
+          },
         },
-      },
-      {
-        block: {
-          type: "Operator",
-          operand1: { type: "Number", value: 6 },
-          operator: OP_TIMES,
-          operand2: { type: "Placeholder" },
+        {
+          block: {
+            type: "Operator",
+            operand1: { type: "Number", value: 6 },
+            operator: OP_TIMES,
+            operand2: { type: "Placeholder" },
+          },
         },
-      },
-    ],
+      ],
+    },
   });
+  const program = state.program;
 
   const executionResults = useMemo(() => executeProgram(program), [program]);
 
@@ -60,7 +63,7 @@ function App() {
                 <BlockView
                   block={row.block}
                   program={program}
-                  setProgram={setProgram}
+                  dispatch={dispatch}
                   path={[{ type: "Program", rowIndex: i }]}
                 />
               </div>
@@ -72,18 +75,6 @@ function App() {
             </div>
           );
         })}
-        <div>
-          <button
-            onClick={() => {
-              setProgram((p) => ({
-                ...p,
-                rows: [...p.rows, { block: { type: "Placeholder" } }],
-              }));
-            }}
-          >
-            Add block
-          </button>
-        </div>
       </div>
     </>
   );
